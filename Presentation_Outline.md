@@ -7,6 +7,8 @@
 
 ## Slide 1 – Title Slide
 
+**Images:** MNIT logo (top-left), Sloop / Swyclr logo (top-right)
+
 **Design and Prototyping of a Hybrid Recommendation Model for the Swipe-to-Discover Feed of Sloop**
 
 Summer Internship at Swyclr Ventures Pvt. Ltd., Jaipur
@@ -45,6 +47,8 @@ Malaviya National Institute of Technology Jaipur, Rajasthan
 
 ## Slide 3 – Company Overview
 
+**Images:** Sloop logo + Swyclr Ventures letterhead (from Gaurav's report)
+
 **Swyclr Ventures Pvt. Ltd.**
 - Technology startup based in Jaipur, Rajasthan
 - Address: 180 Shree Ram Vihar, Mahal Yojna, Jagatpura, Jaipur – 302033
@@ -55,6 +59,8 @@ Malaviya National Institute of Technology Jaipur, Rajasthan
 ---
 
 ## Slide 4 – About Sloop – Features
+
+**Image:** Sloop "Swipe to discover" app screen (from Gaurav's presentation)
 
 **Problem:** Second-hand trading is informal, unverified and hard to discover
 
@@ -115,6 +121,8 @@ Duration: [19 May 2026 – 21 July 2026]
 ---
 
 ## Slide 8 – Ramp-up Phase (Week 1)
+
+**Image:** Product card cropped from the Sloop app screen, with callouts – Estimated worth, Product photo, Location / distance, Title and price
 
 - Company onboarding and introduction to the Sloop team
 - Used the Sloop app as a normal user
