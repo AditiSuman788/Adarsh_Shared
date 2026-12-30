@@ -43,7 +43,7 @@ Mid-term topics (Sample 1) stay in the talk. Sample 2 adds the detailed diagrams
 |---|---|---|
 | Opening (title, contents, aim of the internship) | 1, 2, 3.2 | 2 min |
 | Background (Ethernet, TSN, pre-silicon validation) | 4, 5, 6 | 3 min |
-| Problem and test setup | 7, 10 | 2 min |
+| Problem and platform setup | 7, 10 | 2 min |
 | Automated test framework | 13, 14, 15 | 4 min |
 | DMA engine validation | 16, 17 | 2 min |
 | Switch validation along the frame path | 18, 19, 20 | 3 min |
@@ -63,7 +63,7 @@ Mid-term topics (Sample 1) stay in the talk. Sample 2 adds the detailed diagrams
 | 5 | 5 | Why cars need TSN |
 | 6 | 6 | Why validate before silicon |
 | 7 | 7 | Problem statement and objectives |
-| 8 | 10 | Platform overview: the test setup |
+| 8 | 10 | Platform setup |
 | 9 | 13 | Automated test framework: how it works |
 | 10 | 14 | The command protocol |
 | 11 | 15 | Why the framework was needed, and how it scaled |
@@ -104,7 +104,7 @@ Not in the deck (kept for the report and for questions): 3.1, 8, 9, 11, 12, 21, 
 01 Aim of the internship
 02 Background: Ethernet, TSN and pre-silicon validation
 03 Problem statement and objectives
-04 Test setup
+04 Platform setup
 05 Automated test framework
 06 DMA engine validation
 07 Switch validation along the frame path
@@ -215,20 +215,26 @@ Left column: OSI model, layers 7 to 1. Highlight layers 1 and 2.
 
 ### Slide 6: Why validate before silicon
 
-**On slide**
-- Making a chip takes months and a very large cost. A bug found after tape-out may need a new silicon spin.
-- So the hardware design (RTL) is first run on **pre-silicon platforms**:
+**On slide** (key points only, no sentences)
 
+Top: four chevrons. The middle two are dark, with a line under them: "my tests ran here".
 ```
-RTL design  →  FPGA prototype  →  Hardware emulator  →  Silicon
-              (fast, real cables) (slow, cycle-exact)   (final)
+RTL design  →  FPGA prototype  →  Emulator  →  Silicon
+hardware as code   real traffic      full chip     final chip
 ```
 
-- **FPGA prototype:** the design is loaded into a large FPGA. Runs at a few MHz to tens of MHz. Real Ethernet cables to a PC.
-- **Hardware emulator:** a machine that runs the RTL exactly, cycle by cycle. Much slower, but it is the full chip.
-- Software and tests written now are reused on the final silicon.
+Bottom left, **Why test before silicon:**
+- Making a chip: months, high cost
+- Late bug: new silicon spin
+- Same tests reused on silicon
 
-**Say:** "Finding a bug at this stage costs a bug report. Finding it after silicon can cost a new chip."
+Bottom right, two small boxes:
+- **FPGA prototype:** fast; real Ethernet cables
+- **Emulator:** exact full chip; slow
+
+Bottom line: **Bug before silicon** → a bug report  |  **Bug after silicon** → a new chip
+
+**Say:** "Making a chip takes months and costs a lot, so the design is first run on an FPGA and on an emulator. The FPGA is fast and has real cables; the emulator is the exact chip, but slow. Finding a bug at this stage costs a bug report. Finding it after silicon can cost a new chip."
 
 ---
 
@@ -282,7 +288,7 @@ The switch and DMA engine ran on the FPGA, but every test needed a person to sen
 
 ---
 
-### Slide 10: Platform overview: the test setup
+### Slide 10: Platform setup
 
 **On slide**
 FPGA prototyping board:

@@ -47,7 +47,7 @@ s.text(0.8, 4.8, 11.7, 2.2, [para(run('Internship Project Presentation  |  End-T
 
 # 2 Contents
 s, i = new(); header(s, 'Contents', i)
-items = ['Aim of the internship', 'Background: Ethernet, TSN and pre-silicon validation', 'Problem statement and objectives', 'Test setup',
+items = ['Aim of the internship', 'Background: Ethernet, TSN and pre-silicon validation', 'Problem statement and objectives', 'Platform setup',
          'Automated test framework', 'DMA engine validation', 'Switch validation along the frame path', 'Throughput and advanced TSN',
          'Results', 'Learnings and the way forward']
 half = (len(items) + 1) // 2
@@ -115,21 +115,25 @@ s.text(1.0, 6.15, 11.5, 0.8, para([run('The switch I validated:  ', 16, True, co
 
 # 6 Why validate before silicon
 s, i = new(); header(s, 'Why validate before silicon', i)
-stages = (('RTL design', 'the hardware written as code'), ('FPGA prototype', 'fast, real cables'), ('Emulator', 'full chip, exact, slow'), ('Silicon', 'the final chip'))
+stages = (('RTL design', 'hardware as code'), ('FPGA prototype', 'real traffic'), ('Emulator', 'full chip'), ('Silicon', 'final chip'))
 for k, (t, d) in enumerate(stages):
     x = 0.6 + k * 3.1
     hot = k in (1, 2)
-    s.rect(x, 1.5, 3.0, 1.2, NAVY if hot else LIGHT, shape='chevron' if k else 'homePlate')
+    s.rect(x, 1.45, 3.0, 1.15, NAVY if hot else LIGHT, shape='chevron' if k else 'homePlate')
     inset = 0.15 if k == 0 else 0.6
-    s.text(x + inset, 1.5, 3.0 - inset - 0.45, 1.2, [para(run(t, 18, True, color='FFFFFF' if hot else NAVY), align='ctr', space_after=0),
-                              para(run(d, 14, color='FFFFFF' if hot else TXT), align='ctr', space_after=0)], anchor='ctr', margin=0.02)
-s.text(3.7, 2.8, 6.2, 0.4, para(run('where my tests ran', 14, True, italic=True, color=BLUE), align='ctr'))
-for k, (t, d) in enumerate((('Silicon is slow and costly', 'Making a chip takes months. A bug found after the chip is made can need a new silicon spin.'),
-                            ('So test the design first', 'The RTL runs on an FPGA and on an emulator before tape-out. The same software and tests are then reused on silicon.'),
-                            ('Two platforms, two strengths', 'FPGA: real Ethernet traffic at speed. Emulator: the exact full chip, but much slower.'))):
-    x = 0.7 + k * 4.05
-    card(s, x, 3.35, 3.8, 2.45, t, d, tsize=18, bsize=17)
-callout(s, 6.05, 0.85, 'In one line', 'a bug found before silicon costs a bug report; a bug found after silicon can cost a new chip.')
+    s.text(x + inset, 1.45, 3.0 - inset - 0.45, 1.15, [para(run(t, 19, True, color='FFFFFF' if hot else NAVY), align='ctr', space_after=0),
+                              para(run(d, 15, color='FFFFFF' if hot else TXT), align='ctr', space_after=0)], anchor='ctr', margin=0.02)
+s.rect(3.9, 2.75, 5.85, 0.05, BLUE)
+s.text(3.9, 2.82, 5.85, 0.4, para(run('my tests ran here', 15, True, italic=True, color=BLUE), align='ctr'))
+s.text(0.7, 3.4, 5.6, 0.55, para(run('Why test before silicon', 19, True, color='FFFFFF')), fill=NAVY, anchor='ctr', margin=0.2)
+s.text(0.7, 3.95, 5.6, 1.9, bullets(['Making a chip: months, high cost', 'Late bug: new silicon spin', 'Same tests reused on silicon'], 19, gap=10), fill=GREY, margin=0.25)
+for k, (t, its) in enumerate((('FPGA prototype', ['Fast', 'Real Ethernet cables']), ('Emulator', ['Exact full chip', 'Slow']))):
+    x = 6.7 + k * 3.0
+    s.text(x, 3.4, 2.85, 0.55, para(run(t, 19, True, color='FFFFFF'), align='ctr'), fill=BLUE, anchor='ctr', margin=0.1)
+    s.text(x, 3.95, 2.85, 1.9, bullets(its, 19, gap=10), fill=GREY, margin=0.25)
+s.rect(0.7, 6.1, 11.9, 0.8, TINT, line=MID); s.rect(0.7, 6.1, 0.12, 0.8, NAVY)
+s.text(1.0, 6.1, 11.5, 0.8, para([run('Bug before silicon', 18, True, color=NAVY), run('  →  a bug report        ', 18, color=TXT),
+                                  run('Bug after silicon', 18, True, color=NAVY), run('  →  a new chip', 18, color=TXT)], align='ctr'), anchor='ctr')
 
 # 7 Problem statement and objectives
 s, i = new(); header(s, 'Problem statement and objectives', i)
@@ -151,7 +155,7 @@ for k, (t, d) in enumerate(objs):
     s.text(x + 0.08, 5.15, 1.74, 1.7, para(run(d, 14, color=TXT), align='ctr'))
 
 # 8 Platform overview (same as mid-term deck)
-s, i = new(); header(s, 'Test setup', i)
+s, i = new(); header(s, 'Platform setup', i)
 def pbox(x, y, w, h, lines, fill='FFFFFF', line=NAVY, size=16): box(s, x, y, w, h, lines, fill=fill, line=line, size=size)
 def vline(x, y0, y1, c=NAVY): s.rect(x, min(y0, y1), 0.05, abs(y1 - y0), c)
 def hline(x0, x1, y, c=NAVY): s.rect(min(x0, x1), y, abs(x1 - x0), 0.05, c)
