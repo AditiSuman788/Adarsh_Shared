@@ -14,15 +14,14 @@
 Summer Internship at Swyclr Ventures Pvt. Ltd., Jaipur
 
 Presented By:
-- Aditi [Surname]
-- [Roll No.]
-- [Group]
+- Aditi Suman
+- 2023UME1936
 
 Mentor:
 - Mr. Priyansh Joshi
 - Director, Swyclr Ventures Pvt. Ltd.
 
-Department of [Department]
+Department of Mechanical Engineering
 Malaviya National Institute of Technology Jaipur, Rajasthan
 
 ---
