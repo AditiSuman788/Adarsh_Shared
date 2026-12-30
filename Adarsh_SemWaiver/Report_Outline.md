@@ -1,6 +1,6 @@
 # End-Term Report Outline
 
-**Title:** Pre-Silicon Validation of an Automotive TSN Ethernet Switch with an Automated Test Framework
+**Title:** Pre-Silicon Validation of a TSN Ethernet Switch with an Automated Test Framework
 **Type:** Training Seminar Report, Summer and Semester Internship at GlobalFoundries
 **Author:** Adarsh Kumar Malviya (2023UEE1046), Department of Electrical Engineering, MNIT Jaipur
 **Submitted to:** Dr. Anil Swarnkar

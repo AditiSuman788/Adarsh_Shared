@@ -1,6 +1,6 @@
 # End-Term Presentation Outline
 
-**Title:** Pre-Silicon Validation of an Automotive TSN Ethernet Switch with an Automated Test Framework
+**Title:** Pre-Silicon Validation of a TSN Ethernet Switch with an Automated Test Framework
 **Presenter:** Adarsh Kumar Malviya | 2023UEE1046 | MNIT Jaipur
 **Internship:** GlobalFoundries | 8 June 2026 to 31 December 2026
 **Template:** same as Sample 1 (title bar, running header with the project title, slide number, two logos)
@@ -87,7 +87,7 @@ Not in the deck (kept for the report and for questions): 3.1, 8, 9, 11, 12, 21, 
 ### Slide 1: Title
 
 **On slide**
-- Pre-Silicon Validation of an Automotive TSN Ethernet Switch
+- Pre-Silicon Validation of a TSN Ethernet Switch
 - with an Automated Test Framework
 - Internship Project Presentation (End-Term Evaluation)
 - Adarsh Kumar Malviya | 2023UEE1046
