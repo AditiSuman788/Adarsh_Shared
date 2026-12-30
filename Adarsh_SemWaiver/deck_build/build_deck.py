@@ -37,7 +37,7 @@ def card(s, x, y, w, h, title, body, tsize=17, bsize=14):
 s, i = new()
 s.rect(0, 0, 13.333, 0.12, NAVY); s.rect(0, 4.55, 13.333, 2.95, TINT); s.rect(0, 4.55, 13.333, 0.04, MID)
 logos(s, y=0.45, h=0.9, right=12.9)
-s.text(0.8, 1.6, 11.7, 2.4, [para(run('Pre-Silicon Validation of an Automotive', 38, True, color=NAVY)),
+s.text(0.8, 1.6, 11.7, 2.4, [para(run('Pre-Silicon Validation of a', 38, True, color=NAVY)),
                              para(run('TSN Ethernet Switch with an Automated Test Framework', 34, True, color=NAVY))], anchor='b')
 s.rect(0.8, 4.1, 1.6, 0.06, BLUE)
 s.text(0.8, 4.8, 11.7, 2.2, [para(run('Internship Project Presentation  |  End-Term Evaluation', 22, color=BLUE), space_after=10),
@@ -145,7 +145,7 @@ objs = (('Bring up the link', 'Gigabit PHY over MDIO, auto-negotiation with the 
         ('Write the test plan', 'every feature as a test case with a pass criterion'),
         ('Build the framework', 'FPGA test asks the PC to send or capture traffic'),
         ('Validate', 'DMA engine, Layer-2 switch, then advanced TSN'),
-        ('Scale', 'unattended runs on three platforms and every release'),
+        ('Scale', 'unattended runs on FPGA, emulator and every release'),
         ('Report', 'issues to the vendor, results and documents for the team'))
 for k, (t, d) in enumerate(objs):
     x = 0.7 + k * 2.0
@@ -182,7 +182,7 @@ pbox(9.55, 5.95, 1.35, 0.5, ['USB-UART'], line=MID, size=13)
 pbox(11.1, 5.95, 1.35, 0.5, ['NIC'], line=MID, size=13)
 hline(7.8, 9.4, 2.5, BLUE); s.text(7.8, 2.05, 1.6, 0.4, para(run('UART cable', 13, True, color=BLUE), align='ctr'))
 hline(7.8, 9.4, 6.2); s.text(7.8, 6.25, 1.6, 0.4, para(run('Ethernet, 1 Gb/s', 13, True, color=NAVY), align='ctr'))
-s.text(0.7, 6.72, 12, 0.35, para(run('Also run on a second FPGA platform and on a hardware emulator. FPGA side: bare-metal C, CMake, RISC-V GCC. PC side: Python 3.', 13, italic=True, color=MUTED)))
+s.text(0.7, 6.72, 12, 0.35, para(run('Also run on a hardware emulator. FPGA side: bare-metal C, CMake, RISC-V GCC. PC side: Python 3.', 13, italic=True, color=MUTED)))
 
 # 9 Framework: how it works
 s, i = new(); header(s, 'Automated test framework: how it works', i)
@@ -415,7 +415,7 @@ s.text(1.0, 6.05, 11.5, 0.9, para([run('My work:  ', 16, True, color=NAVY), run(
 # 19 Results at a glance
 s, i = new(); header(s, 'Results at a glance', i)
 tiles = (('220+', 'test cases planned', 'DMA engine, Layer-2 switch, statistics, registers, TSN policing and throughput'),
-         ('130', 'passed on FPGA', '140+ test cases executed; the suite also ran on a second FPGA and on the emulator'),
+         ('130', 'passed on FPGA', '147 test cases executed; the same suite also ran on the emulator'),
          ('10+', 'hardware issues reported', 'each with a small test that shows it; most fixed in later IP releases'),
          ('8+', 'technical documents', 'switch, DMA, VLAN, counters, emulator setup, automation guide, plus a KT session'))
 for k, (v, l, d) in enumerate(tiles):
@@ -425,7 +425,7 @@ for k, (v, l, d) in enumerate(tiles):
     s.text(x + 0.15, 3.05, 2.5, 0.8, para(run(l, 19, True, color=NAVY), align='ctr'), anchor='ctr')
     s.rect(x + 0.9, 3.95, 1.0, 0.04, MID)
     s.text(x + 0.15, 4.1, 2.5, 1.9, para(run(d, 15, color=TXT), align='ctr'))
-s.text(0.7, 6.3, 11.9, 0.6, para(run('Validated on three pre-silicon platforms and re-run on every new hardware and driver release.', 16, italic=True, color=MUTED), align='ctr'), anchor='ctr')
+s.text(0.7, 6.3, 11.9, 0.6, para(run('Validated on an FPGA prototype and a hardware emulator, and re-run on every new hardware and driver release.', 16, italic=True, color=MUTED), align='ctr'), anchor='ctr')
 
 # 20 Learnings and the way forward
 s, i = new(); header(s, 'Learnings and the way forward', i)

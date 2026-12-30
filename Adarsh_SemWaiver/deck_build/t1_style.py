@@ -31,7 +31,7 @@ def header(s, title, n, subtitle=None):
 
 def footer(s, n):
     s.rect(0, 7.1, 13.333, 0.4, TINT)
-    s.text(0.5, 7.12, 9, 0.36, para(run('Pre-Silicon Validation of an Automotive TSN Ethernet Switch', 11, color=MUTED)), anchor='ctr')
+    s.text(0.5, 7.12, 9, 0.36, para(run('Pre-Silicon Validation of a TSN Ethernet Switch', 11, color=MUTED)), anchor='ctr')
     s.text(11.8, 7.12, 1.0, 0.36, para(run(str(n), 11, color=MUTED), align='r'), anchor='ctr')
 
 def bullets(items, size=22, color=TXT, gap=12, ch='•'):

@@ -1,0 +1,234 @@
+# Batch 08 notes (sessions 046-051, 2026-12-20 .. 2026-12-24)
+
+## 47a8fb3b | 2026-12-20..2026-12-23 | /home/amalviya/work | Final internship presentation deck (session named "final_presentation")
+- goal: Build the final internship presentation for the company. Schedule: interns present in pairs, 25 min + 10 min Q&A (later the user said 30 min in total up to Thank You). Adarsh presents on Wednesday 2026-12-23 with Yuvaraj (others: Prajith/Aryan 12-18, Abhishek/Vikas 12-21, Rashmi/Omkesh 12-22). Required content: objectives, work completed, key results/demos, challenges and learnings, next steps. The audience knows FPGA/SoC basics, so the deck must show real work.
+- work_done:
+  - Read ~/claude knowledge base (README, 05_known_hw_issues.md), ~/work/kt.md, zebu_avv_run.md, tsn_switch_summary_draft.md, the college decks in ~/presentations (GateKeeper, GreenPulse, RideFlow) and ~/presentations/temp/Adarsh_Internship_Report.docx (college training report for MNIT Jaipur, B.Tech Electrical Engineering, roll 2023UEE1046, submitted to Dr. Anil Swarnkar, October 2026).
+  - Counted the tests per file in tests/tests_avv/src: avv_fdb.c 25, avv_fmr.c 14, avv_learning.c 5, avv_sdma_egress.c 11, avv_sdma_ingress.c 14, avv_statistics.c 28, avv_trap.c 20, avv_vlan.c 29, switch_benchmark.c 2 (about 148 TEST()s).
+  - First outline: story "find out if the Comcores IP behaves as documented before silicon". The user rejected the KT-based outline and asked for the college project framing: "Validation of Ethernet Switch IP" plus "automated framework for switch testing".
+  - Title options were proposed. The chosen title: "Pre-Silicon Validation of the 1G TSN Ethernet Switch IP for BumbleBee", subtitle "with an Automated Test Framework". Title slide: Adarsh Kumar Malviya, Embedded Systems Intern, MIPS (a GlobalFoundries company); Mentor Swapnil Agarwal; Reporting Manager Prasad Jondhale (the user later removed the manager name and the date from the slide).
+  - Claude compiled a "list of works done" from ~259 commits across all branches, docs and the workbook:
+    - Bring-up and register work: the DP83865 PHY suite (probe, reset, AN, link-down, status/config, register access, AN on both PHYs, loopback AN, forced speeds), merged to dev. Register access tests for about 25 submodules with RO/RW/WO/strobe macros. 1 MB SRAM test, SRAM execution, ROM/SRAM ELFs, MRAM linker script and demo. The register audit after 723_0_005 (table RAMs documented WO are actually RW; TX MAC/MDIO/GBL addresses moved).
+    - Automation framework: UART protocol, test_automation.py (btc804 Py3.6 and btc805 Py3.10 copies merged into one script), dual-port protocol, FRQ regression on R-SoC, the /update-test-plan skill, P-SoC benchmarks, ZeBu networking bring-up (PHYs on MDIO bus 0, FW DONE marker, large queues).
+    - Functional areas: SDMA egress/ingress/robustness, FDB (bank A/B, CAM, 516 capacity, flush, hash collisions), hashing, learning, flooding, aging/bank switch, VLAN (~29), trap, FMR (mirroring, CTF), statistics, benchmark (switch_benchmark.c, CTF streams of 10 000 frames per TC). Ports to 874_3_007/874_0_007, the 723_0_005 maps, BumbleBee bb_soc, and the new RSoC release clock.
+    - Bugs: 1-clock IRQ pulse, 8 KB drop threshold, header zeroed after queue reset (reproducer 997), SW_READ_PTR, FDB bank-B (fixed in 723), FLUSH keeps CAM, TRAP_LLC_2 dead, VID 0 kept, to-CPU override hard-wired to port 5, PORT_STATE CPU exemption, CAN gateway echo (test 996), PSFP pass counters, 100M clocking on tsn_005, RGMII speed asymmetry, CTF 100M->100M.
+    - Confluence pages: L2 Switch Fundamentals, FDB Design, VLAN Handling in cco874, SDMA, FMR, Statistics Counters, BB1.0 AVV Findings, Comcores Jira Responses, ZeBu/BB Networking Bring-up, Networking Test Logs.
+  - Workbook numbers (~/test_plans/BB_SDK_AVV.xlsx): TSN Switch 134 planned, 105 FPGA pass (16 fail, 11 blocked), 94 ZeBu pass. SDMA 28 planned, 25 FPGA pass, 17 ZeBu pass. Total 162 planned / 130 FPGA / 111 ZeBu. The college report had said 138 planned / 107 run / 101 passed.
+  - Located the manual figures with the pdf-read-nodeps script: the 723 Subsystem User Manual Fig 3-1 "Architectural overview of subsystem" (~p8/18) and the 874-00028 Switch IP User Manual Fig 3-1 "1G TSN Switch IP architecture" (~p18/74), in ~/Releases/1G_TSN_SWITCH_SUBSYSTEM_SRC_723_0_006/doc/.
+  - Several outline revisions followed: two "parts" not two projects; no small bring-up bugs; a "why automation" slide before "how it works"; results per IP (SDMA, TSN Switch) with no issues column; no throughput or demo slide; no section tags or progress bar; no test-method slide; the issues slide lists the bugs from the AVV Findings Confluence page.
+  - Fetched the Confluence page 3571122483 "BB1.0 TSN Switch Subsystem IPs AVV Findings: Facts and Issues Identified During Testing (TSN switch + SDMA)" (version 47, updated 2026-12-17) with the confluence-reader skill. 12 issues were in the IP table.
+  - Read the protocol strings in tests/tests_avv/inc/avv_automation.h: "start automation", "started", "all tests finished", "end test", "capture started", and the frame-request format "port, frames, size, TC, vid". "return count" / "return count,<port>". Timeouts: AVV_AUTO_UART_TX_TIMEOUT_MS 1000, LISTENER_RESTART_MS 2000, TEST_ID_MAX 16.
+  - Wrote ~/work/final_intern_ppt.md (slide text outline, 22 slides).
+  - Built 3 template decks (Silicon Navy, Circuit Dark, Graphite Crimson) with ~/presentations/final_presentation/make_templates.py, using the stdlib pptx_gen.py, and render-checked them through PowerPoint COM. The user rejected them and deleted them.
+  - The user supplied template.pptx (15 flattened 1600x900 JPEG screenshots of the GF template) and pointed to the Confluence page 1909424134 "Official MIPS PowerPoint, Icons, Images, Colors". Claude downloaded "MIPS GF_PPT-Template_Company Confidential.pptx" through the REST API to get the logos (mips_gf_logo.png, the white variant) into assets/.
+  - Wrote make_gf_template.py, which builds Final_Presentation_GF_Template.pptx (21 slides): GF orange FF6012, Arial Black/Arial, the "GF Confidential – Need to know" footer, the cleanroom photo panels, the circuit section divider, and the official Thank-you/legal slide.
+  - Redrew two diagrams from the user's screenshots:
+    - Subsystem: AXI4-Lite interconnect + AXI2IP, SDMA_0/1, CAN gateway with 1722 media clock recovery, switch core with MACsec, MAC_0..2 each with GMII2xMII and GMII2SGMII, MDIO.
+    - Switch IP: a left-to-right pipeline RX MAC -> Ingress Processing Pipeline -> Upper/Lower Egress -> TX MAC, with the Frame Management Layer and the Time Sync Subsystem.
+  - From 2026-12-20 09:22 the user hand-edited the deck. Claude saved the memory final-ppt-hand-edited.md (never regenerate; patch single slides only) and from then on patched individual slide XML through scripts (/tmp/patch_*.py, later ~/presentations/final_presentation/patch_why.py and patch_results_links.py), with backups /tmp/Final_backup_*.pptx.
+  - Patch rounds:
+    - Page renumbering. Section dividers 02/03/04/05.
+    - A new "Functionality Validated: SDMA" slide.
+    - Coded column computed: 143 test IDs in code (24 SDMA, 119 SWITCH); SDMA 27 and TSN 120 coded including the 000-003 register tests from tests_baremetal. SWITCH_AVV_116/118 were marked Pass in the workbook but are not found in the code.
+    - The Knowledge Base slide was removed and folded into the Test Execution Summary: "6 Confluence pages published" with one-line descriptions (L2 Switch Fundamentals; FDB Design; VLAN Handling in the cco874 Switch; SDMA; FMR; Statistics Counters). Page IDs: 3515221421, 3515221445, 3515646312, 3523215739, 3539173914, 3636266813.
+  - Slide 9 "How It Works" was redrawn as a bench-setup diagram (user picked option A). The board box is named "AVV Test Runner". It shows UART0 console and UART1 commands; 1G TSN Switch Port0/Port1 with PHYs; on the PC, test_automation.py with Serial and Scapy and NIC0/NIC1. At the user's request it does not mention tshark or pktgen.
+  - Slide 10 "The Protocol" was redrawn from avv_automation.c and test_automation.py as separate Egress and Ingress panels:
+    - Egress: test ID -> "capture started"; frames go SDMA -> port -> NIC; "return count,<port>" -> frames captured; "end test" -> "<id> done".
+    - Ingress: test ID -> "ready"; the frame request gets no reply; "return count" -> frames sent; "return count,<port>" -> frames captured; "end test".
+  - Explained, with SDMA_AVV_010 (avv_sdma_ingress.c:172) and the avv_fdb.c:121-131 helper:
+    - "return count" means frames the PC sent. It also signals that sending is done, which drop tests need.
+    - "return count,<port>" means frames the switch forwarded out of the other Ethernet port.
+    - Accounting identity: PC sent = arrived at CPU + left other port + dropped.
+    - Request and count pairs repeat per round; g_avv_auto_count_pending enforces the order.
+  - Slide 8 "Why It Was Needed" was rewritten with the user's own pain points (egress verified by eye in Wireshark only works for 1-10 frames; crafting ingress frames is cumbersome; the timing window; one test at a time) as a 4-row Before/After table. On 12-22 it was shortened to one line per cell at 18 pt.
+  - Challenges/learnings drafts were made twice. The user did not want "reading the RTL" mentioned. The final draft: Challenges = learning a large third-party IP, manual vs hardware, silent failures, moving target. Learnings = plan before coding (162 cases), small repeatable tests, counters first, automate early. The user had not confirmed it by the end.
+  - 2026-12-22 mentor feedback: the manager disliked the word "Validation"; automation looked overweighted. Claude suggested "Pre-Silicon Bring-up and Testing of the 1G TSN Ethernet Switch IP for BumbleBee" (not confirmed as applied).
+  - New Project Goals slide: goal "Develop and run a test suite for the Layer-2 networking features of the Comcores 1G TSN Switch and SDMA, before BumbleBee silicon". 5-step flow: 01 PHY Bring-up (link up with the PC, auto-negotiation), 02 Test Plan (162), 03 Test Suite (C on RISC-V), 04 Test Runs (R-SoC FPGA, P-SoC FPGA, ZeBu), 05 Results. Automation appears only as a small note under Test Suite.
+  - New "Where the Switch Sits in BumbleBee" slide, using the BumbleBee SoC PRD diagram (Confluence page 3389128847, attachment image-20260710-212505.png, saved to assets/bumblebee_soc.png). The "Eth. Switch w/ DMA, 3x RGMII" block in Connectivity is highlighted.
+  - New "How the SDMA Moves Frames" slide, based on the Stream DMA manual 889-00007 (Ingress Datapath, Egress Datapath, Queue State Memory). Memory is on the left (SRAM / UTCM / DTCM, with RX/TX ring buffer queues), SDMA in the middle, switch on the right, a CPU bar, and an RX queue strip: desc | frame | desc | frame | desc=0 end marker.
+  - New switch diagram slides 29-31:
+    - "Ingress: VLAN Check and Trap Rules".
+    - "Lookup: FDB, Learning, Aging and Flooding". Simplified to Bank A/B Table0/Table1 + CAM, FID removed, a flooding box added. Aging is a 3-step flow taken from the FDB Design Confluence "Aging Mechanism": HW sets the aging bit on an SA hit; "Mark as recently seen"; entries not seen are removed after the aging time, static entries stay.
+    - "Egress: FMR, VLAN Tag and Statistics".
+  - Issues slide (19): Status mapping "Fixed in 723_0_005" -> "Fixed in BB1.0"; 723_0_006 and 723_0_007 -> "Fixed in BB2.0"; "Doc fix in BB2.0"; CS-xxxx Jira numbers removed; then row 9 removed (the CAN gateway row per Claude's summary), leaving 11 rows.
+  - Slide 18 Test Execution Summary: added the column "Failed FPGA / ZeBu" (SDMA 1/0, TSN 16/12, total 17/12).
+  - Hyperlinks added in place: the test plan on SharePoint, the 6 Confluence pages, and the AVV Findings page.
+  - Noted that the workbook updated on 12-22 now shows SDMA ZeBu pass 21 (not 17) and 187 TSN rows (55 Not Run). Claude did not change the slide numbers.
+  - 2026-12-23 04:02: renumbered all page numbers (31 slides, Thank You = slide 24; slides 25-31 are parked after it).
+  - Speaker notes for slides 1-7 with a 30-minute time budget: opening 6 min, work 15, results 4, challenges 2.5, next steps 2.5.
+- findings:
+  - Protocol semantics confirmed from code (see above). Some tests ask the count before receiving, others after.
+  - Coded vs plan mismatch: SWITCH_AVV_116 and 118 have Pass in the workbook but no code ID (possibly removed in the Dec 2 statistics cleanup; unclear).
+- outcome: Deck largely done for the 2026-12-23 talk. The final deck is ~/presentations/final_presentation/Final_Presentation_GF_Template.pptx (31 slides incl. parked). Challenges slide and title rename status unclear.
+- artifacts: ~/work/final_intern_ppt.md; ~/presentations/final_presentation/{make_templates.py (templates deleted), make_gf_template.py, Final_Presentation_GF_Template.pptx, assets/ (mips_gf_logo*.png, bumblebee_soc.png, jpeg crops), previews/, patch_why.py, patch_results_links.py}; memory final-ppt-hand-edited.md; backups /tmp/Final_backup_*.pptx.
+- skills_tech: Python stdlib OOXML/PPTX generation and in-place slide XML patching, PowerPoint COM rendering from WSL (powershell.exe), Confluence REST (confluence-reader skill, attachment download), PDF text extraction without dependencies, technical storytelling.
+- people: Swapnil Agarwal (mentor; suggested modifications 12-22); Prasad Jondhale (reporting manager; disliked "validation" title); co-presenter Yuvaraj; other interns Prajith, Aryan, Abhishek, Vikas, Rashmi, Omkesh.
+- user_prefs: do not use KT structure; frame it as college project-style story; no AI-looking diagrams/points; don't re-edit user's hand changes; edit pptx directly when asked, .md only when asked; draft first then apply; no tshark/pktgen mention, only Scapy; don't mention reading RTL in challenges; keep automation as a sub-part; "don't quote me" — rephrase his wording.
+- open_items: confirm the challenges/learnings points; title rename; refresh the numbers from the latest workbook (SDMA ZeBu 21, TSN 187 rows); speaker notes for slides 8+.
+- overlap: 50/a1055e42 (finding this session); presentation tooling memory pptx-generator-no-deps; earlier college deck sessions (not in batch).
+
+## 7a8536a7 | 2026-12-21..2026-12-23 | /home/amalviya/work | PSFP/Qci test plan authoring (psfp_test_case.md -> BB_SDK_AVV.xlsx)
+- goal: Design AVV tests for the PSFP blocks (CB lookup engine, Qci lookup engine, SFI filter table, flow meter, gate processing). Draft names + descriptions, write them into ~/work/psfp_test_case.md, then into the Excel test plan.
+- work_done:
+  - CB hit check. First suggestion was FRER stream split (lb_test_frer_stream_split.c); the user is testing PSFP, not FRER. The final method: CB rule -> stream handle H -> STI (H, PCP) -> SFI S; check that SFI filter_match increments by N; a miss control with another DA. cco_api_match_rule_add writes the CB entry and one STI entry (cco_api_rtos_common.c:2072). cco_api_filter_set_enable(true) is needed. For a second PCP there is no public STI API, so the test calls cco_qci_sti_insert directly.
+  - Mask explanation (cco_fmdb_match_mask_t, fmdb.h:142):
+    - Bytes 0-15 are bit-level (valid_bits[0..3], big-endian). Bytes 16-47 are byte-level (valid_bytes).
+    - Max rule length 48 B (CCO_API_FILTER_RULE_MAX_BYTES). One global mask; it cannot be changed while rules are installed.
+    - Common masks: DA; DA+VID (valid_bits[3]=0xFFF); SA+VID; OUI; I/G bit; EtherType (valid_bytes[0]=0x3 when tagged); IPv4 5-tuple 0x03FFC800.
+  - GCL test method for 500 us open / 500 us close:
+    - Controls (always open / always closed), then a pass ratio over N=10000 frames at 37 us spacing, then a timing pattern from captures.
+    - cycle_time must equal the sum of the intervals. IOM must not be 0 or 0xFFFFFFFF (per the API comment). Wait out the 100 ms base-time delay.
+    - Tolerance: binomial sigma = sqrt(N p (1-p)). With N=10000 a 1% tolerance is too tight; use 64 B frames, and N >= 25000 for 1%, or ±2% for N=10000. The total (pass + gate_drop = N) must match exactly.
+  - Hash algorithms (cco_hash.c), simple off:
+    - FDB: cco_fdb_hash_fun -> rj65 (table 0) / rj66 (table 1) + cco_hash_fold. Key = custom bits + 4-bit cfg + MAC + FID.
+    - CB/FMDB: cco_fmdb_hash_fun -> rj69/rj70, chained over 64-bit words. The bucket comes from folding to CCO_FMDB_HASH_FOLD_BITS (8) and the sub-hash from CCO_FMDB_SUB_HASH_FOLD_BITS (32).
+    - Placement: both use SW cuckoo placement (max 10 kicks, CCO_CUCKOO_ITERATIONS / CCO_FMDB_CUCKOO_ITERATIONS), CAM fallback, and rollback. The FDB also has cco_fdb_try_replace for learned MACs.
+  - Drafted full Setup/Flow/Criteria for switch_cb_hash_generation_simple/_rj, modelled on SWITCH_AVV_018/019. The user wanted only name + notes.
+  - Created ~/work/psfp_test_case.md and grew it to 55 tests:
+    - Hash: switch_cb_hash_generation_simple, switch_cb_hash_generation_rj, switch_cb_hash_htype_match.
+    - CB mask and table: switch_cb_match_mask_regions, switch_cb_insert_hash_table, switch_cb_insert_cam, switch_cb_capacity_limit (516 = 256+256+4), switch_cb_remove_hash_table, switch_cb_remove_cam.
+    - STI: switch_qci_sti_insert_pcp, switch_qci_sti_capacity_limit (2048 = 256 x 8), switch_qci_sti_remove, switch_qci_sti_sfi_id_vld.
+    - TPU: switch_tpu_stream_parameter_table_read (MaxSFI 256, MaxSGI 4, MaxFMI 16, SupportedListMax 32, SupportedCycleMax 0x60, SupportedIntervalMax 0x20), switch_tpu_enable, switch_tpu_trapped_frame_exempt, switch_tpu_cpu_port_ingress_exempt.
+    - SFI: switch_sfi_insert, switch_sfi_capacity_limit, switch_sfi_remove, switch_sfi_sgi_id_selects_gate, switch_sfi_fmi_id_selects_meter, switch_sfi_fm_en, switch_sfi_sbdtofe.
+    - FMI (13): switch_fmi_insert, _capacity_limit (even/odd FMIs then swapped), _remove, _cbs_cap, _ebs_cap, _cir_rate, _eir_rate, _mafre, _doy, _cf, _cm_color_aware, _no_color_promotion, _dei_marking.
+    - Stream gate (11 + 1): switch_sgi_static_state, switch_sgi_closed_drop_not_recovered, switch_sgi_static_ipv, switch_sgate_gcl_admin_to_oper, switch_sgate_gcl_list_max, switch_sgate_oper_values_read, switch_sgate_cfg_ch_err_base_time, switch_sgate_cfg_ch_err_cycle_time, switch_sgate_gcl_entry_ipv, switch_sgate_gcl_entry_iom, switch_sgi_gcdtire, switch_sgi_gcdtoee.
+    - Stream filter statistics (6): switch_sfi_stat_filter_match, _max_sdu_pass, _max_sdu_drop, _gate_pass, _gate_drop, _fmi_drop.
+  - Corrections Claude made to the user's FMI ideas:
+    - Capacity: all 16 dropping proves nothing, so mix passing and dropping meters.
+    - MAFRE latches after the first red frame (802.1Qci). It does not drop everything with high buckets.
+    - CF: compare the same 6 ms gap with CF=0 and CF=1.
+    - Gaps: use 0.5x and 1.5x the refill time, not exactly the refill time.
+    - DOY: add a DOY=0 control.
+    - CM vs no-promotion overlap noted.
+  - The user added a TODO line for fmi_drop yellow/DOY in the .md; it was later removed from the file (by the user, it seems).
+  - Gap analysis (null stream excluded), 11 areas: CFG_TPU.EN; clearing latches; drop-reason priority (SBDTOF > GCDTIR > GCDTOE > MAFR); CB bank switch/flush/CAM_ENTRIES/failure/aliasing; shared meters and gates; max-SDU edges; schedule change/limits/stop/timing; meter bucket initial state and long-run rate; ingress port, CPU port, CTF, tag types; statistics clear-on-read and isolation; line rate and reset. The user picked switch_tpu_enable and switch_sgate_gcl_list_max.
+  - Negative test ideas per block: full CAM insert, out-of-range IDs, CBS/EBS 14-bit wrap, interval=0, etc. Top picks: out-of-range SFI/SGI/FMI IDs and CBS/EBS wrap.
+  - 2026-12-22 06:30: inserted 53 tests into the "AVV TSN Switch" sheet (sheet27.xml) of ~/test_plans/BB_SDK_AVV.xlsx.
+    - Rows 221-273 as SWITCH_AVV_134..186; columns A (ID), B (Name), J (Notes) only.
+    - Benchmarks SWITCH_BENCH_001-006 moved to rows 274-279. Dashboard COUNTIF ranges in rows 6-9 extended to 87-279/280.
+    - Raw XML edit (no openpyxl). Backup BB_SDK_AVV.xlsx.bak-2026-12-22-pre-psfp.
+  - 2026-12-23 16:15: inserted the two exempt tests after switch_tpu_enable as SWITCH_AVV_149/150 (rows 236-237). The following 38 PSFP tests were renumbered 149-186 -> 151-188. Benchmarks moved to rows 276-281. Backup .bak-2026-12-23-pre-psfp-exempt.
+  - Driver API explanations:
+    - cco_fmdb_hw_apply_changes (fmdb.c:252) replays the queued change locations using the current SW contents. It picks sub_hash[table] or CAM sub_hash[0]. INSERT/MODIFY -> hw_insert, REMOVE -> hw_remove. It stops at the first failure and keeps the queue (no HW/SW rollback) and returns 1.
+    - cco_fmdb_reverse_mask_bytes (fmdb.c:777) bit-reverses each of the low 6 bytes. It is used only by a unit test; the real path is cco_fmdb_reverse_match_rule (bswap64).
+    - cco_fmdb_apply_match_mask (fmdb.c:827) zeroes unmasked bits. It applies bswap32 to valid_bits and is used by insert, remove and lookup. Two rules that differ only in masked-out bits collide ("Match rule already exists").
+    - cco_qci_sgate_validate_and_normalize_config (qci.c:282) rejects zero intervals, cycle time != sum of intervals, and cycle-time extension > 255 ns. A past base time becomes now + 100 ms (CCO_CFG_QCI_SGATE_BASE_TIME_DELAY_NS = 100000000), rounded up to a cycle multiple from PTP time 0 (the phase offset is lost).
+  - Consolidated the to-do list on 12-23 17:54.
+- findings:
+  - Possible driver bug (code read, not reported): divide-by-zero in cco_qci_sgate_validate_and_normalize_config when the gate is enabled with 0 entries, cycle_time=0 and a past base time.
+  - Driver normalisation hides bad base times and cycle times from HW, so the CFG_CH_ERR tests must write registers directly.
+  - A partial cuckoo failure can leave HW and SW out of sync.
+  - The API allows only one PCP per match_rule_add; STI has no public API.
+- outcome: Done. 55 tests in the .md; 55 in Excel (SWITCH_AVV_134-188); columns C-F of rows 149/150 were left empty.
+- artifacts: ~/work/psfp_test_case.md; ~/test_plans/BB_SDK_AVV.xlsx (+2 backups); memory test-description-guidelines.md (created 12-21, updated several times).
+- skills_tech: TSN 802.1Qci/PSFP test design, MEF 10.3 two-rate meters, statistical tolerance design, hash/cuckoo analysis, raw XLSX XML editing with formula range maintenance, C driver code reading.
+- people: none named.
+- user_prefs (saved to test-description-guidelines memory):
+  - Given a test idea, draft name + description first.
+  - Descriptions are whole, specific and short.
+  - No register write sequences or DONE/FAILURE in descriptions.
+  - The name states the intent; the description makes intent vs method clear without labelling them.
+  - Generic descriptions, no example values.
+  - Rephrase the user's good statements; keep the meaning.
+  - One line per test in the .md, no blank lines.
+  - Write to files only when asked.
+  - Excel: fill only ID/Name/Notes; benchmarks stay last.
+- open_items: SBDTOFE unblock and counter; how to clear the GCDTIRE/GCDTOEE/MAFRE latches; MAFRE semantics; which values set CFG_CH_ERR; the operational GCL entry read register; which bytes count for MaxSDU/IOM/tokens; GCL LEN=33 behaviour; overlap of switch_sfi_remove/switch_fmi_remove with other tests; whether to add the "Not Run" fill for rows 149/150; report the divide-by-zero.
+- overlap: a7927af6 (parallel RTL Q&A and Jira session), 9d7f55db (MCUSDK-542), 207ad18d (PSFP design doc). Prior sessions referenced in 051: 35810add, 3037f299 (PSFP study, SFI pass counter bug).
+
+## a7927af6 | 2026-12-21..2026-12-24 | /home/amalviya/work | PSFP RTL Q&A, Comcores Jira TODOs and drafts (named "to-do's", later "psfp_documentation")
+- goal: Answer PSFP hardware questions by reading the 723_0_005 RTL (~/Releases/1G_TSN_SWITCH_SUBSYSTEM_SRC_723_0_005/hdl/ip/cco/d00074_1g_tsn_switch/rtl), track Comcores questions as TODOs, then draft the Jira tickets.
+- work_done / findings (all RTL-read, not board-confirmed unless noted):
+  - CB CONFIGURATION 0x13f4: bank_switch_en is hard-wired 1'b0 and cam_entries = P_CAM_CACHE_SIZE = 4, so the register reads 0x40 (d74_cb_lookup_engine.sv:236-239). The CB table address has no bank bit (C_TABLE_AWIDTH = P_N_CB_HASHSIZE = 8). BANK_SWITCH 0x13f8 bank_a/bank_b are assigned but never used. Program 0/0; the driver writes 0/0 through cco_fmdb_hw_set_bank (cco.c:352). TODO saved.
+  - QCI STI table (d74_qci_lookup_engine.sv): single, unbanked, direct-indexed, 2048 entries, address {PCP[2:0], handle[7:0]}. Each entry is 9 bits ({sfi_id_vld, sfi_id[7:0]}; P_N_SFI = 256). The 12-bit register fields use only 8 bits (IDs >= 256 alias). The table is write-only (no readback).
+  - PCP source for the STI lookup (d74_frame_parser.sv:662-668): CPU port -> SDMA sub_port TC; tagged frame or VLAN enabled -> PCP after regen; otherwise the default PCP.
+  - The SFI table has 256 entries (d74_stream_instance_tables.sv:57). So "256 DMACs x 8 PCPs each with its own filter" (2048 filters) cannot fit. Options: 32 DMACs x 8 PCPs = 256 filters, or 2048 STI rows sharing filters. Claude apologised for wording that confused the 2048 and 256 tables.
+  - STI delete: no driver delete call; write the entry with sfi_id_valid=0 (cco_qci_hw_clean_all, qci.c:529). cco_api_match_rule_remove removes only the FMDB rule and leaves the STI valid. It is harmless until a handle is reused. TODO saved: ask Comcores how to delete, then report the SW bug.
+  - Token buckets (d74_token_processing.sv):
+    - CIR=0 means no refill. The bucket fills to CBS only when the TPU is enabled; a later FMI write does not refill it (it only lowers it).
+    - Tokens are checked per data beat, so leave a margin.
+    - mafr = ~green & ~(yellow & ~doy) (d74_mark_processing.sv:63).
+    - Possible issue: an SFI frame with the flow meter off can put the bucket memory back into fill-to-CBS mode (unconfirmed).
+  - CIR/EIR unit: Claude first claimed (12-21) 1 unit = f_clk/4096 B/s ≈ 244 kbit/s, with only bits [16:0] used, and logged a TODO "it's a bug". This was corrected on 2026-12-23 (in 207ad18d): the RTL keeps CIR[31:15] (d74_stream_instance_tables.sv:217, C_CIR_RES=17), so the rate ≈ 0.93 x bytes/s at 125 MHz in 32 KB/s steps. Do not file that Jira.
+  - Static gate mode: set by CFG_ADMIN_GCL.EN (oper_gcl_en=0); the gate state is SGS in CFG_SGI_TABLE (0x1438, bit 12) and the IPV is bits 19:16 there. GCL_OP_CTRL (0x1468) opcodes: 0 GCL_WR, 1 CFG_SW, 2 GCL_RD (d74_cfg_gate.sv:46-47, d74_gate_processing.sv:44). ENABLE bit 8 matters only for CFG_SW. A single current_oper_reg_space flop is shared by all gates.
+  - IOM: a per-entry byte budget that is reloaded per entry. The drop is on "more than" the remaining bytes (gcdtoe). It works only while a GCL runs. GCDTOEE makes the drop sticky.
+  - IPV: IPV[3]=1 overrides v_pcp for queue selection only (d74_traffic_policing.sv:543-549 -> PCP2TC in d74_frame_classification.sv:73). With IPV[3]=0, PCP2TC uses the regenerated PCP (CFG_PCP 0x12d0; the driver writes identity 0x76543210 at cco_port.c:411). TODO saved.
+  - Errors: only an invalid base time is flagged, by GCL_OP_CTRL.CFG_CH_ERR bit 30 (d74_cfg_time.sv:79-86). It clears only on the next valid CFG_SW. CFG_CH_PEN is bit 28. An invalid cycle time is never flagged. TAS has INV_BASE_TIME bit 10 and IRQ bit 24.
+  - Cycle time vs GCL (d74_cfg_cycle_start_provider.sv, d74_gate_control_list.sv): the configured cycle time wins. A longer cycle holds the last entry; a shorter one truncates the list; cycle time 0 never starts the list (gate closed, no flag). TI is in 8 ns ticks (HW_CLOCK_PERIOD_NS = 8 on Bumblebee, hw_config.h:41). TODO saved.
+  - fmi_drop TODO: yellow frames with DOY=1 take the same drop path as red in the RTL.
+  - Seven Comcores TODOs listed on 12-22: 1 CB BANK_SWITCH, 2 QCI delete + remove bug, 3 CIR/EIR unit, 4 flow meter colour/DEI, 5 PCP2TC source, 6 GCL cycle mismatch, 7 fmi_drop.
+  - Jira drafts written for #7, #5, #4 and #1, each checked against the manuals (874-00028 rev 1.09, 723 subsystem manual, c23_subsystem_register_map.html):
+    - #7: one question: does STAT_FMI_DROP (0x1464, "Red Frames Count") count yellow frames discarded with DOY=1?
+    - #5: the manual mostly answers it (the QoS section puts PCP_REGEN before PCP2TC; the IPV is used directly in frame classification). Claude suggested checking p28 a)/b), lost in the extraction, and offered a Low-priority confirmation ticket.
+    - #4: incoming colour comes from DEI, indirectly covered. DEI rewrite is not covered. After the user's corrections the final question is "does flow metering change drop eligibility (DEI) in color-aware mode for colour preservation?" The 802.1Q 8.6.5.1.3 claim could not be verified (web search failed, IEEE site blocked).
+    - #1: "bank_switch_en reads 0 — does it mean CB/FMDB is not dual bank like the FDB? If not, what is the intended use of BANK_SWITCH?" Bank switching is documented only for the FDB.
+  - 2026-12-22 16:18: the user filed #1, #4, #5 and #7; memory updated to "filed 2026-12-22, awaiting answer".
+  - 2026-12-23: new TODO: the coupling flag (CF) works only in colour-aware mode (grn_tkn_ovflw = cf & ~(frm_color | ~cm) & bucket full). P_CF_EN=1. MEF 10.3 is said to apply it in both modes (not verified).
+  - 2026-12-24, fmdb.c:747 "temporary fix for HW bug" (hw_mask_len_words clamp to ≥ 2): RTL bug found at d74_frame_parser.sv:496. sid_hash_vld = ((word_cnt_d+1) == cfg_hash_sid_length) is not gated with if_vld. With LENGTH=1 it is high on every idle cycle, causing fake CB lookups (t_valid in d74_switch_lookup_engine.sv:483-485). Proposed fix: AND with frm_d.if_vld. In the current driver the clamp is a no-op (mask_len_words starts at 2). Board test suggested.
+  - Explained the mask_len_words loop: CLZ over valid_bytes[3..0]; highest_byte -> words = 2 + highest_byte/8 + 1; RTL mapping at d74_frame_parser.sv:339-358.
+  - GCL entry write loop: the opcode is implicitly 0 (GCL_WR) because the whole register is written. This matches the manual procedure. CFG_SW sets opcode 1 explicitly (qci.c:443).
+  - The hash cfg parameter is the 4-bit HTYPE seed (CFG_HASH_SID 0x12ec bits 7:4; d74_frame_parser.sv:502). Init writes 0 (cco.c:287). Latent driver inconsistency: the setter stores it in hw_config.hash_cfg but the hash calls read fmdb->hash_cfg.
+- outcome: 4 Jiras filed (#1, #4, #5, #7). Pending: #2 (not drafted), #6, and the CF TODO. #3 withdrawn after correction.
+- artifacts: memory files todo-jira-cb-bank-switch-utility.md, todo-match-rule-remove-sti-cleanup.md, todo-jira-fmi-cir-eir-unit.md, todo-jira-flow-meter-color.md, todo-jira-pcp2tc-source-pcp.md, todo-jira-gcl-cycle-time-mismatch.md, todo-jira-fmi-drop-counter.md, todo-jira-coupling-flag-color-aware-only.md, plus MEMORY.md index edits. Jira drafts are in the conversation; filed Jira keys not recorded.
+- skills_tech: SystemVerilog RTL reading (token-bucket fixed-point math, FSMs, AXI-stream valid gating), IEEE 802.1Qci/Qbv, MEF 10.3, vendor issue reporting, documentation cross-checking.
+- people: Comcores (IP vendor, Jira recipient).
+- user_prefs: Comcores Jira short, single direct question, only relevant doc excerpts, no RTL internals, don't frame as doc issue unless it is, don't include unverified IEEE claims; to-dos saved as memory entries.
+- open_items: Jira #2 (STI delete + remove bug), #6 GCL cycle mismatch, CF colour-aware-only; board-check sid_hash_vld LENGTH=1 bug; board-read 0x13f4; reg-audit-723 branch board run; AVV per-port sent count (parked).
+- overlap: 7a8536a7 (tests depend on these answers), 207ad18d (CIR correction, design doc), 3037f299 (earlier PSFP walkthrough, not in batch).
+
+## 9d7f55db | 2026-12-21 | /home/amalviya/work | ZeBu Jira update text (MCUSDK-511) and PSFP sub-task MCUSDK-542
+- goal: Fact-check and rephrase a Jira comment for MCUSDK-511 (ZeBu AVV run), then create or update a PSFP child ticket under MCUSDK-464.
+- work_done:
+  - Checked the branch: feat/zebu_avv_bringup does not exist. The remote branch on origin (git@github.com:MIPS/swp-sdk-ravendrive-nw.git) is test/zebu-avv-runs, last pushed 2026-12-16. Its commits: 16317905 "feat: ZeBu networking bring-up for AVV tests - ZeBu PHYs on MDIO bus 0 at 0..2 - FW DONE ends the ZeBu run", e2f772ec (10 basic tests with 8 KB queues), and 2a0cac1f (revert of e2f772ec).
+  - zebu_pr.md says test/zebu-avv-runs -> dev. The Confluence draft mentions feat/zebu-networking-bringup. Local-only branches: feat/avv_switch_zebu, feat/zebu-networking-bringup-backup.
+  - zebu_basic_tests.md checklist: 131 ran (111 Pass, 18 Fail, 2 Not run), 74 not ran. The "106 tests" figure could not be verified. Some capacity tests (062-065, 007) appear as run.
+  - Rephrased the update: ZeBu release details updated on Confluence (wiki/x/UYAh0w); 106 tests ran (Tx-only, Rx-only, Tx-Rx); not run = capacity, robustness and large-frame-count tests (hours each on ZeBu); branch test/zebu-avv-runs, PR to dev under review. Also suggested updating the MCUSDK-xxx placeholder in zebu_pr.md.
+  - Drafted the PSFP sub-ticket with 6 blocks (CB lookup, QCI STI, SFI, SGI, flow meter, PSFP statistics) and the SharePoint link to BB_SDK_AVV.xlsx. The user corrected the intro to "This ticket tracks the PSFP part of the TSN switch AVV work under MCUSDK-464, covering the blocks and features below."
+  - Updated the existing ticket MCUSDK-542 (Sub-task of MCUSDK-464 "Develop AVV tests for the 1G TSN switch on the Bumblebee RSoC FPGA, with PC-side automation"; it was titled "psfp" with an empty description) through ~/claude/work-repo/.claude/skills/file-jira-ticket-proto/scripts/raise_jira_and_log.py --update, after a dry run. New title: "PSFP: AVV test coverage for the TSN switch". The skill added the label AI_Generated (labels now Networking, AI_Generated).
+  - An auto-mode classifier blocked printing ~/.claude/jira.json (credential exploration); Claude used the skills instead.
+- findings: The branch name in the user's draft was wrong; the correct branch is test/zebu-avv-runs.
+- outcome: MCUSDK-511 comment text ready (the user pastes it). MCUSDK-542 updated.
+- artifacts: MCUSDK-542 (updated); /tmp/mcusdk542/body.md, payload.json.
+- skills_tech: Jira REST via in-house skills (jira-reader, file-jira-ticket-proto), git remote verification, technical writing.
+- people: none named.
+- user_prefs: "don't reflect my understanding into the desc"; use the skills in ~/claude/work-repo.
+- open_items: verify the 106 count; whether to remove the AI_Generated label; confirm the sheet link tab.
+- overlap: ZeBu bring-up sessions (earlier batches); 7a8536a7 (PSFP tests).
+
+## a1055e42 | 2026-12-22 | /home/amalviya/work | Find the presentation chat (trivial)
+- Searched the transcripts. The deck was built in session 47a8fb3b ("final_presentation"); resume with `claude --resume 47a8fb3b-...`. The other sessions mentioning the deck (7a8536a7, a7927af6, 9d7f55db) did not build it.
+- overlap: 47a8fb3b.
+
+## 207ad18d | 2026-12-23 | /home/amalviya/work | PSFP/Qci Confluence design document draft (named "psfp_test_cases")
+- goal: Write a design-notes document for the Qci/PSFP block in the style of the earlier pages in the Confluence folder 3515646296 "cco874 1G TSN Switch Design Notes". Order: overview, then frame parser, CB lookup, QCI lookup, SFI, SGI, FMI. Use ASD-STE100 language.
+- work_done:
+  - Listed the folder children through the v2 API: SDMA 3523215739, L2 Switch Fundamentals 3515221421, FDB Design 3515221445, VLAN Handling 3515646312, FDB Architecture and Entry Management Overview 3529343696 (another author), FMR 3539173914, Statistics Counters 3636266813, GitHub repo docs 3526983681 (another author). Read all of them to learn the style: markdown macro, ASCII diagrams, Bits|Field|Meaning tables, procedures, "Things to note".
+  - Spawned a subagent to mine earlier PSFP chats. It wrote ~/work/.psfp_chat_notes.md. Sessions it identified: bb76c97c (2026-11-25 TSN feature list), 35810add (11-30..12-01 first PSFP study), 3037f299 (12-18..19 register walkthrough, SFI pass-counter bug), 7a8536a7, a7927af6, 9d7f55db, 13205f4a/597de286 (Design Notes page list, Statistics page template).
+  - RTL findings it listed: the pass counters are always equal; all 4 gates share one base time, cycle time and buffer select; 31-32 entry GCLs are possibly ignored; CF works only in colour-aware mode; egress DEI is never rewritten; cycle time is unchecked.
+  - Conflicts between sessions it flagged: IOM 0xFFFFFFFF meaning, FMI write refill, untagged PCP, egress PCP, and the switch clock (125 vs 25 MHz).
+  - Corrected the CIR/EIR memory (CIR[31:15]; ≈0.93 x bytes/s; do not file).
+  - Tests flagged as contradicting the RTL: switch_sgate_cfg_ch_err_cycle_time, switch_sgate_gcl_list_max, switch_fmi_dei_marking, switch_fmi_cf.
+  - Gathered register ranges: CB 0x13f4-0x1408, TPU/null stream 0x1410-0x1418, STI 0x140c, SP/SFI/SGI/FMI tables 0x1424-0x1448, SFI stats 0x144c-0x1464, gate processing 0x1468-0x14c4, frame parser CFG_HASH_SID 0x12ec / MASK_BITS 0x12f0. Sizes: 256 SFI, 4 SGI, 16 FMI, 32 GCL entries, 8-bit handle.
+  - Gave an outline (7 sections) with the ASD-STE100 rules (≤20 words in procedures, ≤25 in descriptions, imperative steps, active voice, one term per concept, no RTL internals and no bugs). The SFI statistics go in the SFI section; CFG_TPU and the SP table go in the overview; the null stream is left out.
+  - Wrote ~/work/psfp_design.md (~40 KB). It includes a worked example policing one camera stream at 20 Mbit/s with the register-level steps and API calls, mask examples, the STI grid, a 200 us/800 us schedule example and the two-bucket diagram. Not published.
+  - The user asked how software can see which stream sends bad traffic. Claude admitted the sentence overclaimed (counters are per SFI, polled, aggregated across shared SFIs) and offered a replacement paragraph.
+- findings: Possible driver/RTL mismatch on the MASK_BYTES bit-to-byte mapping for bytes ≥ 16 (the driver maps bit 0 to byte 16; the RTL seems to map it to the last byte of each 8-byte word). Unverified; matters for switch_cb_match_mask_regions. API comment vs RTL disagreement on IOM=0xFFFFFFFF.
+- outcome: Partial. Draft doc written; one paragraph fix pending the user's choice; not published to Confluence.
+- artifacts: ~/work/psfp_design.md; ~/work/.psfp_chat_notes.md; memory todo-jira-fmi-cir-eir-unit.md corrected; MEMORY.md line updated.
+- skills_tech: Confluence REST v2, technical documentation in ASD-STE100, subagent delegation for transcript mining, RTL/driver cross-referencing.
+- people: none named.
+- user_prefs: use ASD-STE100 style; docs contain only what is asked; follow prior page patterns.
+- open_items: apply the paragraph fix; verify the MASK_BYTES mapping on the board; publish to Confluence; settle the IOM and FMI refill conflicts.
+- overlap: 7a8536a7, a7927af6 (source material), earlier design-notes sessions 13205f4a/597de286 (not in batch).
+
+## BATCH THEMES
+- Final internship presentation (2026-12-23): "Pre-Silicon Validation of the 1G TSN Ethernet Switch IP for BumbleBee", built in the GF corporate template with a stdlib PPTX generator and then patched slide by slide around the user's hand edits. It includes a protocol sequence diagram, SDMA and switch functionality diagrams, results per IP (162 planned / 130 FPGA pass / 111 ZeBu pass, 17/12 failed), 11 issues with BB1.0/BB2.0 status, and 6 Confluence pages.
+- PSFP/802.1Qci became the last major technical area: a 55-test plan (CB lookup, STI, TPU, SFI, FMI, stream gate, SFI stats) was authored and inserted into BB_SDK_AVV.xlsx as SWITCH_AVV_134-188, plus gap and negative test analysis.
+- Deep 723_0_005 RTL reading answered hardware semantics: CB has no banking; STI is a 2048-row direct table; SFI has 256 entries; token-bucket math; static vs scheduled gate; IOM; IPV/PCP2TC; CFG_CH_ERR only for base time; cycle time not checked against the GCL.
+- New RTL bug found: frame parser sid_hash_vld not gated by if_vld (LENGTH=1 gives fake CB lookups). This explains the driver's "temporary fix for HW bug" clamp in fmdb.c:747.
+- Comcores Jiras filed 2026-12-22: CB BANK_SWITCH purpose, flow meter DEI/drop-eligibility, PCP2TC/IPV source PCP, STAT_FMI_DROP with DOY. Pending: STI delete + match_rule_remove SW bug, GCL cycle-time mismatch, CF colour-aware-only.
+- Self-correction: the CIR/EIR "244 kbit/s per unit" claim (12-21) was wrong. The RTL uses CIR[31:15], about 0.93 x bytes/s, so that Jira was withdrawn.
+- Driver issues found by code reading: possible divide-by-zero in cco_qci_sgate_validate_and_normalize_config; the past base time phase offset is lost; hash_cfg stored in one field but read from another; no partial-failure rollback in cco_fmdb_hw_apply_changes.
+- Project management: MCUSDK-542 (PSFP sub-task of MCUSDK-464) updated; MCUSDK-511 ZeBu update text corrected (branch test/zebu-avv-runs, not feat/zebu_avv_bringup).
+- Documentation: a PSFP/Qci design-notes draft (~/work/psfp_design.md) written in ASD-STE100 style for the cco874 Design Notes Confluence folder.
+- Working-style rules reinforced: draft before edit, concise vendor tickets without internals, test descriptions whole/specific/generic, never overwrite hand-edited deliverables.

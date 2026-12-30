@@ -101,24 +101,21 @@ def render(name, s):
 
 # ---------------- new figures ----------------
 def gantt():
-    s = S(900, 470)
+    s = S(900, 420)
     months = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
     x0, mw = 290, 85
     for k, m in enumerate(months):
         s.box(x0 + k*mw, 20, mw - 3, 34, m, 17, bold=True, fill=NAVY, stroke=None)
         s.line(x0 + k*mw, 58, x0 + k*mw, 410, 1, MID, dash=True)
     rows = [('Ramp-up and PHY bring-up', 0, 1.6, BLUE), ('Test plan', 1.0, 2.0, BLUE), ('Command protocol and PC agent', 1.2, 2.6, BLUE),
-            ('DMA engine tests', 2.0, 3.8, BLUE), ('Layer-2 switch tests', 3.0, 5.0, BLUE), ('Forward modes, mirroring, counters', 4.6, 6.0, ORANGE),
-            ('Registers, throughput, regression', 4.8, 6.2, ORANGE), ('Second FPGA and emulator', 5.2, 7.0, ORANGE), ('Stream policing (802.1Qci)', 6.3, 7.0, ORANGE),
+            ('DMA engine tests', 2.0, 3.8, BLUE), ('Layer-2 switch tests', 3.0, 5.0, BLUE), ('Forward modes, mirroring, counters', 4.6, 6.0, BLUE),
+            ('Registers, throughput, regression', 4.8, 6.2, BLUE), ('Stream policing (802.1Qci)', 6.3, 7.0, BLUE),
             ('Documents and knowledge transfer', 3.5, 7.0, MUTED)]
     for k, (t, a, b, c) in enumerate(rows):
         y = 70 + k*34
         s.text(280, y + 13, t, 16, anchor='end', color=TXT)
         s.box(x0 + a*mw, y + 2, (b - a)*mw - 3, 24, '', fill=c, stroke=None, rx=5)
-    s.line(x0 + 2.9*mw, 60, x0 + 2.9*mw, 410, 2.5, NAVY)
-    s.text(x0 + 2.9*mw + 6, 425, 'mid-term', 15, anchor='start', italic=True, bold=True, color=NAVY)
-    for lx, c, t in ((300, BLUE, 'mainly before mid-term'), (520, ORANGE, 'after mid-term'), (690, MUTED, 'throughout')):
-        s.box(lx, 445, 16, 16, fill=c, stroke=None); s.text(lx + 22, 453, t, 15, anchor='start')
+
     render('gantt', s)
 
 
@@ -313,19 +310,15 @@ def method_flow():
 def phases():
     s = S(900, 250)
     ph = [('0', 'PHY\nbring-up'), ('1', 'Command\nprotocol'), ('2', 'DMA\ntests'), ('3', 'Layer-2\nswitch'), ('4', 'Through-\nput'),
-          ('5', 'Counters,\nregisters'), ('6', 'Regression\nat scale'), ('7', 'Emulator,\nplatforms'), ('8', 'Stream\npolicing')]
-    w = 96
+          ('5', 'Counters,\nregisters'), ('6', 'Regression\nat scale'), ('7', 'Stream\npolicing')]
+    w = 108
     for k, (n, t) in enumerate(ph):
         x = 12 + k*w
-        after = k >= 5
-        fill = ORANGE if after else (NAVY if k % 2 == 0 else BLUE)
+        fill = NAVY if k % 2 == 0 else BLUE
         pts = f"{x},{60} {x+w-14},{60} {x+w+4},{120} {x+w-14},{180} {x},{180} {x+18 if k else x},{120}"
         s.add(f"<polygon points='{pts}' fill='{fill}' stroke='#fff' stroke-width='2'/>")
         s.text(x + w/2 + 2, 85, f'Phase {n}', 14, bold=True, color='#fff')
         s.text(x + w/2 + 2, 135, t, 15, bold=True, color='#fff')
-    s.text(260, 30, 'covered in the mid-term report', 16, italic=True, color=NAVY)
-    s.text(705, 30, 'added after the mid-term', 16, italic=True, color=ORANGE)
-    s.line(12, 42, 490, 42, 2, NAVY); s.line(492, 42, 880, 42, 2, ORANGE)
     s.text(450, 220, 'Each phase builds on the one before it: later tests reuse the framework and the DMA path.', 15, italic=True, color=MUTED)
     render('phases', s)
 
@@ -400,7 +393,7 @@ def all_new():
     gantt(); frame_format(); learning_example(); ageing_move(); ring(); irq_wave(); method_flow(); phases(); token_bucket(); gate_gcl()
     sf_ct2()
     bars('results_chart', 'Test cases executed and passed on each platform (DMA engine + switch)',
-         [('FPGA prototype 1', [147, 130]), ('FPGA prototype 2', [78, 71]), ('Hardware emulator', [127, 115])],
+         [('FPGA prototype', [147, 130]), ('Hardware emulator', [127, 115])],
          [('executed', S1), ('passed', S2)], 200)
     bars('progress_chart', 'Progress from the mid-term to the end-term (main FPGA platform)',
          [('Mid-term', [138, 107, 101]), ('End-term', [223, 147, 130])],
