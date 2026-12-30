@@ -64,7 +64,7 @@ One line per chapter. The guidelines ask for a chapter outline in the introducti
 Reuse mid-term section 2.1 (MIPS, a GlobalFoundries company; processor IP and custom silicon).
 
 **2.2 Team and Role**
-The embedded software team for an automotive SoC. My role as the owner of the switch and DMA validation.
+The company was developing an automotive MCU with many IPs; the networking team was in charge of the Ethernet switch IP. My role: an Embedded Systems Intern in the networking team, working on the validation of the switch and its DMA engine under the guidance of my mentor and manager.
 
 **2.3 Internship Timeline**
 A month-by-month table from June to December (presentation slide 11). Add a figure: a Gantt-style timeline.
@@ -79,7 +79,14 @@ This chapter is new. It gives the theory that the evaluator needs to follow chap
 Layers 1 and 2, frame format (destination MAC, source MAC, Ethertype, payload, FCS), frame sizes from 64 to 1522 bytes.
 
 **3.2 Layer-2 Switching**
-Forwarding table, MAC learning, aging, flooding of unknown unicast, multicast and broadcast. Store-and-forward and cut-through modes.
+Based on the team's "L2 Switch Fundamentals" document (concepts only, no internal details):
+- 3.2.1 The three basic operations of a switch: address learning, L2 forwarding, address ageing
+- 3.2.2 Address learning: the forwarding table (FDB / ARL) is built from source MAC addresses (MAC, port, timestamp)
+- 3.2.3 Forwarding decision: lookup hit (forward to one port, discard if it is the ingress port) and lookup miss (unknown unicast flooding)
+- 3.2.4 Worked example: station A sends to station B (learn + flood), B replies (learn + forward)
+- 3.2.5 Devices that never transmit (sensors, receive-only devices) and static entries
+- 3.2.6 Address ageing: timestamps, the ageing task, a typical 300 s timeout, the device-move example
+- 3.2.7 Store-and-forward and cut-through modes
 
 **3.3 VLANs and IEEE 802.1Q**
 The VLAN tag (TPID, PCP, DEI, VID), acceptable frame types, port default VLAN (PVID), priority-tagged frames, egress tag handling.

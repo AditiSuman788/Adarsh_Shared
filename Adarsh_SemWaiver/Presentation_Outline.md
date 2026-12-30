@@ -136,7 +136,7 @@ Not in the deck (kept for the report and for questions): 3.1, 8, 9, 11, 12, 21, 
 - **Organisation:** GlobalFoundries, embedded software team for an automotive SoC
 - **Role:** Embedded Systems Intern, validation of networking hardware
 - **Duration:** 8 June 2026 to 31 December 2026 (about 7 months)
-- **What I owned:** the validation of the Ethernet switch and its DMA engine, from test plan to test code, test runs and issue reports
+- **What I worked on:** the validation of the Ethernet switch and its DMA engine, from test plan to test code, test runs and issue reports
 - **Tools:** bare-metal C on RISC-V, CMake, GCC toolchain, Python 3, Scapy, Wireshark, pktgen, Git, FPGA tool flow
 
 Four numbers (put in four boxes):
@@ -145,7 +145,7 @@ Four numbers (put in four boxes):
 - **10+** hardware issues reported to the IP vendor
 - **8+** technical documents written
 
-**Say:** "I was the owner of one block of the chip, the Ethernet switch. These four numbers are what you will see at the end of this talk."
+**Say:** "I worked on one block of the chip, the Ethernet switch. These four numbers are what you will see at the end of this talk."
 
 ---
 
